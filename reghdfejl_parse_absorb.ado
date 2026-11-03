@@ -1,4 +1,4 @@
-*! reghdfejl 1.1.3 30 May 2025
+*! reghdfejl 1.1.9 3 November 2026
 
 cap program drop reghdfejl_parse_absorb
 program define reghdfejl_parse_absorb, rclass
@@ -43,17 +43,19 @@ program define reghdfejl_parse_absorb, rclass
   return local absorb: copy local feterms
   return local N_hdfe: word count `feterms'
 
-  local absorbvars: copy local feterms
-  local feterms i.`: subinstr local feterms " " " i.", all'
-  local feterms: subinstr local feterms "i.i." "i.", all
-  local feterms: subinstr local feterms "i.c." "c.", all
-  local feterms: subinstr local feterms "#c." ")&(", all
-  local feterms: subinstr local feterms "#i." ")&fe(", all
-  local feterms: subinstr local feterms "i." "fe(", all
-  local feterms: subinstr local feterms " " ") + ", all
-  local feterms: subinstr local feterms ")" " )", all
-  local feterms: subinstr local feterms "(" "( ", all
-  local feterms + `feterms' )
+  if "`feterms'"!="" {
+    local absorbvars: copy local feterms
+    local feterms i.`: subinstr local feterms " " " i.", all'
+    local feterms: subinstr local feterms "i.i." "i.", all
+    local feterms: subinstr local feterms "i.c." "c.", all
+    local feterms: subinstr local feterms "#c." ")&(", all
+    local feterms: subinstr local feterms "#i." ")&fe(", all
+    local feterms: subinstr local feterms "i." "fe(", all
+    local feterms: subinstr local feterms " " ") + ", all
+    local feterms: subinstr local feterms ")" " )", all
+    local feterms: subinstr local feterms "(" "( ", all
+    local feterms + `feterms' )
+  }
 
   local absorbvars: subinstr local absorbvars "i." " ", all
   local absorbvars: subinstr local absorbvars "c." " ", all
