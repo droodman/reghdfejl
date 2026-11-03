@@ -1,4 +1,4 @@
-*! reghdfejl 1.1.9 3 November 2026
+*! reghdfejl 1.1.10 3 November 2026
 
 cap program drop reghdfejl_parse_absorb
 program define reghdfejl_parse_absorb, rclass

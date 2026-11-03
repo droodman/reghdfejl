@@ -1,4 +1,4 @@
-*! partialhdfejl 1.1.9 11 October 2026
+*! partialhdfejl 1.1.10 3 November 2026
 
 cap program drop partialhdfejl
 program define partialhdfejl

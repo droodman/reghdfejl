@@ -1,4 +1,4 @@
-*! reghdfejl 1.1.9 11 October 2026
+*! reghdfejl 1.1.10 3 November 2026
 
 // The MIT License (MIT)
 //
